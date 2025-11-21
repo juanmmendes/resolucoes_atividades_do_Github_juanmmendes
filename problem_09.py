@@ -1,8 +1,6 @@
 def f(prices):
     """
-    Dada uma lista de preços diários, retorna o lucro máximo possível
-    comprando em um dia e vendendo em um dia futuro.
-    Se não houver operação lucrativa, retorna 0.
+    Retorna o lucro maximo comprando e vendendo uma vez em dias diferentes.
     """
     if not prices:
         return 0
@@ -11,12 +9,12 @@ def f(prices):
     max_profit = 0
 
     for price in prices[1:]:
-        # se for melhor vender hoje
+        # Calcula o lucro vendendo hoje com base no menor preco de compra
         profit = price - min_price
         if profit > max_profit:
             max_profit = profit
 
-        # atualiza menor preço de compra
+        # Atualiza a menor preco possivel para futuras operacoes
         if price < min_price:
             min_price = price
 

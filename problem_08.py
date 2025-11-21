@@ -1,20 +1,20 @@
 def f(nums):
     """
-    Dada uma lista nums, retorna lista output onde
-    output[i] é o produto de todos os elementos de nums, exceto nums[i].
+    Para cada posicao i retorna o produto de todos os elementos exceto nums[i].
+    Usa prefixos e sufixos para calcular sem divisao.
     """
     n = len(nums)
     if n == 0:
         return []
 
-    # Primeiro, produtos prefixo
+    # Inicializa output com produtos prefixo (antes de i)
     output = [1] * n
     prefix = 1
     for i in range(n):
         output[i] = prefix
         prefix *= nums[i]
 
-    # Depois, multiplicamos pelos produtos sufixo
+    # Multiplica pelos produtos sufixo (depois de i) para fechar o resultado
     suffix = 1
     for i in range(n - 1, -1, -1):
         output[i] *= suffix
